@@ -59,7 +59,8 @@ ogp_image_alt = "SFT2D logo"
 ogp_description_length = 155
 ogp_enable_meta_description = True
 ogp_custom_meta_tags = ['<meta name="twitter:card" content="summary">']
-sitemap_excludes = ["search.html", "genindex.html", "py-modindex.html"]
+# _modules/ holds the highlighted source pages from sphinx.ext.viewcode: not for search results
+sitemap_excludes = ["search.html", "genindex.html", "py-modindex.html", "_modules/*"]
 
 
 def _landing_canonical(app, pagename, templatename, context, doctree):
