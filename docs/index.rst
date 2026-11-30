@@ -1,3 +1,9 @@
+:og:description: SFT2D: a two-dimensional surface flux transport model of the Sun's photospheric magnetic field in Python, with active-region sources and examples.
+:og:url: https://sr-dash.github.io/SFT2D/
+
+.. meta::
+   :description: SFT2D: a two-dimensional surface flux transport model of the Sun's photospheric magnetic field in Python, with active-region sources and examples.
+
 .. Example documentation master file, created by
    sphinx-quickstart on Sat Sep 23 20:35:12 2023.
    You can adapt this file completely to your liking, but it should at least

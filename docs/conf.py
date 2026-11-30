@@ -47,6 +47,18 @@ html_favicon = 'logosft2d.ico'
 # which the root robots.txt of sr-dash.github.io lists.
 html_baseurl = "https://sr-dash.github.io/SFT2D/"
 sitemap_url_scheme = "{link}"
+
+# Short site name in titles ("Page — SFT2D"), and link previews and meta descriptions
+# from sphinxext-opengraph (each page's first paragraph, or its :og:description: field).
+html_title = "SFT2D"
+extensions.append("sphinxext.opengraph")
+ogp_site_url = html_baseurl
+ogp_site_name = "SFT2D"
+ogp_image = html_baseurl + "_static/logosft2d.jpg"
+ogp_image_alt = "SFT2D logo"
+ogp_description_length = 155
+ogp_enable_meta_description = True
+ogp_custom_meta_tags = ['<meta name="twitter:card" content="summary">']
 sitemap_excludes = ["search.html", "genindex.html", "py-modindex.html"]
 
 
