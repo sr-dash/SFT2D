@@ -21,6 +21,7 @@ extensions = [
     "sphinx.ext.napoleon",        # Google/NumPy style docstrings
     "sphinx.ext.viewcode",        # Link to source code
     "sphinx_autodoc_typehints",   # Type hints in docs
+    "sphinx_sitemap",             # sitemap.xml for search engines
 ]
 
 # Generate autosummary pages automatically
@@ -40,3 +41,27 @@ html_static_path = ['_static']
 html_logo = 'logosft2d.jpg'
 html_favicon = 'logosft2d.ico'
 
+
+# -- Search engines ----------------------------------------------------------
+# html_baseurl gives every page a canonical link; sphinx-sitemap writes sitemap.xml,
+# which the root robots.txt of sr-dash.github.io lists.
+html_baseurl = "https://sr-dash.github.io/SFT2D/"
+sitemap_url_scheme = "{link}"
+sitemap_excludes = ["search.html", "genindex.html", "py-modindex.html"]
+
+
+def _landing_canonical(app, pagename, templatename, context, doctree):
+    # The landing page is indexed at the folder address, not index.html
+    if pagename == "index":
+        context["pageurl"] = app.config.html_baseurl
+
+
+def _sitemap_landing(app, exc):
+    p = Path(app.outdir) / "sitemap.xml"
+    if exc is None and p.exists():
+        p.write_text(p.read_text().replace("/index.html</loc>", "/</loc>"))
+
+
+def setup(app):
+    app.connect("html-page-context", _landing_canonical)
+    app.connect("build-finished", _sitemap_landing, priority=900)
